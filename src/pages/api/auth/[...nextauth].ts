@@ -1,6 +1,7 @@
 import NextAuth from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import environment from "@/utils/environment";
+import authService from "@/services/auth.service";
 
 export default NextAuth({
   providers: [
@@ -10,30 +11,49 @@ export default NextAuth({
         identifier: { type: "text" },
         password: { type: "password" },
       },
+
+      // async authorize(credentials) {
+      //   try {
+      //     const res = await authService.login({
+      //       identifier: credentials?.identifier,
+      //       password: credentials?.password
+      //     })
+
+      //     const responseData = res.json();
+
+      //     if (res.ok && responseData?.success) {
+      //       return {
+      //         id: responseData.data.user?.id || responseData.data.id,
+      //         name: responseData.data.user?.username || "Admin-CyberNet",
+      //         accessToken: responseData.data.token,
+      //       };
+      //     }
+
+      //     return null;
+      //   } catch (error) {
+      //     console.error("Authorize error:", error);
+      //     return null;
+      //   }
+      // },
+
       async authorize(credentials) {
         try {
-          const res = await fetch("http://localhost:5001/api/auth/login", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              identifier: credentials?.identifier,
-              password: credentials?.password,
-            }),
+          const response = await authService.login({
+            identifier: credentials?.identifier,
+            password: credentials?.password,
           });
 
-          const responseData = await res.json();
+          const data = response.data;
 
-          if (res.ok && responseData?.success) {
+          if (data.success) {
             return {
-              id: responseData.data.user?.id || responseData.data.id,
-              name: responseData.data.user?.username || "Admin-CyberNet",
-              accessToken: responseData.data.token,
+              id: data.data.id,
+              accessToken: data.data.token,
             };
           }
 
           return null;
-        } catch (error) {
-          console.error("Authorize error:", error);
+        } catch {
           return null;
         }
       },

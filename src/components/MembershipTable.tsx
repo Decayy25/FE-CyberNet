@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Edit2, Trash2 } from "lucide-react";
-import { getMembership } from "@/pages/api/membership";
+import locationService from "@/services/location.service"
 import { MembershipPlan } from "@/types/UI";
 
 const MembershipTable = (): React.JSX.Element => {

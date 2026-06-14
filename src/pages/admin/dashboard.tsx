@@ -13,7 +13,7 @@ export default function DashboardPage(): React.JSX.Element {
         <Sidebar />
         <main className="flex-1 p-8 overflow-y-auto">
           <div className="max-w-5xl mx-auto space-y-6">
-            <h1>test</h1>
+            <h1 className="text-2xl">Welocome to Dashboard <strong className="underline">CyberNet</strong> </h1>
           </div>
         </main>
       </div>

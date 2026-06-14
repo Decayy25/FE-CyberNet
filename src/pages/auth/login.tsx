@@ -2,10 +2,9 @@ import React from "react";
 import { Controller } from "react-hook-form";
 import { HardDrive, Lock, User, Eye, EyeOff } from "lucide-react";
 import PageHead from "@/components/PageHead";
-import useLogin from "@/hooks/useLogin"; // Pastikan path ke custom hook Anda sudah benar
+import useLogin from "@/hooks/useLogin";
 
 export default function LoginPage(): React.JSX.Element {
-  // Destructuring semua logic, state, dan validator dari custom hook useLogin
   const {
     isVisible,
     toggleVisibility,

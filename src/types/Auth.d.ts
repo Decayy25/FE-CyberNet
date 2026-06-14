@@ -2,8 +2,8 @@ import { DefaultSession, DefaultUser } from "next-auth";
 import { JWT } from "next-auth/jwt";
 
 export interface ILogin {
-  identifier: string | undefined;
-  password: string | undefined;
+  identifier: string;
+  password: string;
 }
 
 declare module "next-auth" {

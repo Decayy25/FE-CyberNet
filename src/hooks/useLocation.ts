@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import locationService from "@/services/location.service";
 import { LocationArea } from "@/types/UI";
 
@@ -31,12 +31,14 @@ export const useLocation = () => {
     }
   }, []);
 
+  const isMounted = useRef(true);
+
   // Fetching
   useEffect(() => {
-    const isMounted = true;
+    
 
     const initFetch = async () => {
-      if(isMounted) {
+      if(isMounted.current) {
         await fetchLocations();
       }
     }
@@ -44,7 +46,7 @@ export const useLocation = () => {
     initFetch();
 
     return () => {
-      isMounted = false
+      isMounted.current = false
     }
   }, [fetchLocations]);
 
@@ -61,12 +63,9 @@ export const useLocation = () => {
     try {
       if (isEditMode) {
         const { _id, ...cleanPayload } = rawPayload;
-
         await locationService.updateLocation(cleanPayload, selectedId);
-        alert("Wilayah jangkauan berhasil diperbarui!");
       } else {
         await locationService.addLocation(rawPayload);
-        alert("Wilayah jangkauan baru berhasil ditambahkan!");
       }
 
       closeModal();

@@ -1,14 +1,13 @@
 import axios from "axios";
 import { getSession } from "next-auth/react";
 import { SessionExtended } from "@/types/Auth";
-import environment from "@/utils/environment";
 
 const headers = {
     "Content-Type": "application/json"
 };
 
 const instance = axios.create({
-    baseURL: environment.API_URL,
+    baseURL: "/api",
     headers,
     timeout: 60 * 1000,
 });

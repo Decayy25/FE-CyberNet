@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import locationService from "@/services/location.service";
+import locationController from "@/controllers/admin-location.controller"
 import { LocationArea } from "@/types/UI";
 
 export const useLocation = () => {
@@ -17,7 +18,7 @@ export const useLocation = () => {
   const fetchLocations = useCallback(async () => {
     try {
       setIsLoading(true);
-      const response = await locationService.getLocation();
+      const response = await locationController.getLocation();
       if (response.data?.success && Array.isArray(response.data.data)) {
         setLocations(response.data.data);
       } else {
@@ -63,15 +64,14 @@ export const useLocation = () => {
     try {
       if (isEditMode) {
         const { _id, ...cleanPayload } = rawPayload;
-        await locationService.updateLocation(cleanPayload, selectedId);
+        await locationController.updateLocation(cleanPayload, selectedId);
       } else {
-        await locationService.addLocation(rawPayload);
+        await locationController.addLocation(rawPayload);
       }
 
       closeModal();
       await fetchLocations();
     } catch (error: any) {
-      console.error("Gagal menyimpan lokasi:", error);
       alert(error?.response?.data?.message || "Terjadi kesalahan pada sistem.");
     }
   };
@@ -80,7 +80,7 @@ export const useLocation = () => {
   const handleDeleteLocation = async (id: string) => {
     if (!confirm("Apakah Anda yakin ingin menghapus wilayah ini?")) return;
     try {
-      await locationService.removeLocationById(id);
+      await locationController.removeLocationById(id);
       alert("Wilayah berhasil dihapus!");
       await fetchLocations();
     } catch (error: any) {

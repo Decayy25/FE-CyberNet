@@ -18,7 +18,7 @@ const useLogin = () => {
   const toggleVisibility = () => setIsVisible(!isVisible);
 
   const callbackUrl: string =
-    (router.query.callbackUrl as string) || "/admin/location";
+    (router.query.callbackUrl as string) || "/admin/dashboard";
 
   const {
     control,
@@ -52,10 +52,10 @@ const useLogin = () => {
 
   const { mutate: mutateLogin, isPending: isPendingLogin } = useMutation({
     mutationFn: loginService,
-    onError(error: any) {
+    onError(error: string) {
       setError("root", {
         type: "manual",
-        message: error.message,
+        message: error,
       });
     },
     onSuccess: () => {
